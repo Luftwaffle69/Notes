@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Notable Interface runtime state
+scratchpad_state.json
+
+# Personal notes stay local - never uploaded
+notes/
+
+# Freebuff Desktop project markers
+.freebuff/
+.cloud-attachments/
