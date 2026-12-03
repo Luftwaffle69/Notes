@@ -24,11 +24,17 @@ Run:  python scratchpad.py
 
 import json
 import shutil
+import sys
 import tkinter as tk
 from pathlib import Path
 from tkinter import messagebox, ttk
 
-APP_DIR = Path(__file__).resolve().parent
+# When frozen into an .exe, keep notes/state next to the executable instead of
+# inside PyInstaller's temporary unpack folder (which is wiped on exit).
+if getattr(sys, "frozen", False):
+    APP_DIR = Path(sys.executable).resolve().parent
+else:
+    APP_DIR = Path(__file__).resolve().parent
 STATE_FILE = APP_DIR / "scratchpad_state.json"
 NOTES_DIR = APP_DIR / "notes"   # writing files live here as real .txt files
 ROOT_IID = "ROOT"               # tree id of the top-level "Notable Interface" node
@@ -108,6 +114,16 @@ FILE_ROWS = [  # white sheet with a folded corner
 FILE_PALETTE = {"#": "#808080", "w": "#ffffff"}
 
 
+def _resource(name):
+    """Path to a bundled data file (works from source and from the .exe)."""
+    base = getattr(sys, "_MEIPASS", None)
+    if base is not None:
+        p = Path(base) / name
+        if p.exists():
+            return p
+    return APP_DIR / name
+
+
 def load_state():
     try:
         return json.loads(STATE_FILE.read_text(encoding="utf-8"))
@@ -153,7 +169,7 @@ class Scratchpad:
         root.configure(bg=CHROME)
         try:
             # same notepad icon as the desktop shortcut, in the taskbar too
-            root.iconbitmap(str(APP_DIR / "scratchpad.ico"))
+            root.iconbitmap(str(_resource("scratchpad.ico")))
         except tk.TclError:
             pass  # icon file missing - fall back to the default window icon
 

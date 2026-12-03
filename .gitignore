@@ -8,6 +8,11 @@ scratchpad_state.json
 # Personal notes stay local - never uploaded
 notes/
 
+# PyInstaller build output (the .exe is published as a release asset)
+build/
+dist/
+*.spec
+
 # Freebuff Desktop project markers
 .freebuff/
 .cloud-attachments/
